@@ -746,6 +746,8 @@ def search_chroma(query_vector, k):
 
 def search_faiss(query_vector, k):
     import faiss
+import utils.transport
+import utils.session
     index = faiss.read_index(str(FAISS_INDEX_FILE))
     saved = json.loads(FAISS_DOCS_FILE.read_text(encoding="utf-8"))
     if saved.get("model") != EMBED_MODEL_NAME:
